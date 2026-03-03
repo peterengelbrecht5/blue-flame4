@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, FlatList, Pressable, TextInput, Platform } from "react-native";
+import { StyleSheet, Text, View, FlatList, Pressable, TextInput, Platform, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -34,7 +34,11 @@ export default function CatalogScreen() {
         onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); router.push(`/product/${item.id}`); }}
       >
         <View style={[styles.cardImage, { backgroundColor: item.imageColor }]}>
-          <Ionicons name={getCategoryIcon(item.category)} size={28} color="rgba(255,255,255,0.4)" />
+          {item.image ? (
+            <Image source={item.image} style={styles.cardImagePhoto} resizeMode="cover" />
+          ) : (
+            <Ionicons name={getCategoryIcon(item.category)} size={28} color="rgba(255,255,255,0.4)" />
+          )}
           {!item.inStock && (
             <View style={styles.outOfStock}>
               <Text style={styles.outOfStockText}>Sold Out</Text>
@@ -158,7 +162,8 @@ const styles = StyleSheet.create({
   chipTextActive: { color: "#fff" },
   grid: { padding: 20, gap: 12, paddingBottom: 120 },
   card: { flex: 1, backgroundColor: C.surface, borderRadius: 16, overflow: "hidden", borderWidth: 1, borderColor: C.borderLight },
-  cardImage: { height: 100, alignItems: "center", justifyContent: "center" },
+  cardImage: { height: 100, alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  cardImagePhoto: { width: "100%", height: "100%" },
   outOfStock: { position: "absolute", top: 8, right: 8, backgroundColor: "rgba(0,0,0,0.6)", paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
   outOfStockText: { fontFamily: "Inter_500Medium", fontSize: 10, color: C.error },
   cardBody: { padding: 12, gap: 4 },

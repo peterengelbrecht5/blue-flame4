@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, ScrollView, Pressable, Platform } from "react-native";
+import { StyleSheet, Text, View, ScrollView, Pressable, Platform, Image } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -53,7 +53,11 @@ export default function ProductDetailScreen() {
             <Ionicons name="arrow-back" size={22} color="#fff" />
           </Pressable>
           <View style={styles.heroCenter}>
-            <Ionicons name={getCategoryIcon(product.category)} size={56} color="rgba(255,255,255,0.2)" />
+            {product.image ? (
+              <Image source={product.image} style={styles.heroImage} resizeMode="cover" />
+            ) : (
+              <Ionicons name={getCategoryIcon(product.category)} size={56} color="rgba(255,255,255,0.2)" />
+            )}
           </View>
           {!product.inStock && (
             <View style={styles.outBadge}>
@@ -151,7 +155,8 @@ const styles = StyleSheet.create({
   notFoundText: { fontFamily: "Inter_600SemiBold", fontSize: 18, color: C.textMuted },
   backLink: { marginTop: 8 },
   backLinkText: { fontFamily: "Inter_600SemiBold", fontSize: 15, color: C.tint },
-  hero: { height: 260, paddingBottom: 20 },
+  hero: { height: 260, paddingBottom: 20, overflow: "hidden" },
+  heroImage: { width: "80%", height: "80%", borderRadius: 16 },
   backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(0,0,0,0.3)", alignItems: "center", justifyContent: "center", marginLeft: 16, marginTop: 8 },
   heroCenter: { flex: 1, alignItems: "center", justifyContent: "center" },
   outBadge: { alignSelf: "center", backgroundColor: "rgba(0,0,0,0.6)", paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
