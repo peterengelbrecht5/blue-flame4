@@ -13,11 +13,14 @@ const C = Colors.dark;
 export default function CartScreen() {
   const insets = useSafeAreaInsets();
   const { items, total, updateQuantity, removeItem, clearCart } = useCart();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth(); 
   const webTopInset = Platform.OS === "web" ? 67 : 0;
   const topPad = Math.max(insets.top, webTopInset);
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
+  function (
+    
+  )
   function renderItem({ item }: { item: CartItem }) {
     const product = SEED_PRODUCTS.find(p => p.id === item.productId);
     if (!product) return null;
