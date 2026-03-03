@@ -18,9 +18,6 @@ export default function CartScreen() {
   const topPad = Math.max(insets.top, webTopInset);
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
-  function (
-    
-  )
   function renderItem({ item }: { item: CartItem }) {
     const product = SEED_PRODUCTS.find(p => p.id === item.productId);
     if (!product) return null;
